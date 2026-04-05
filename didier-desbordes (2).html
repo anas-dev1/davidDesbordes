@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Didier Desbordes — Plombier Bordeaux</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --blue: #1a3a6e;
+    --accent: #e8a020;
+    --accent-light: #f5c15a;
+    --white: #f8f5ef;
+    --gray: #8a8f9e;
+    --light-bg: #f0ece3;
+    --card-bg: #111d30;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 5%;
+    background: rgba(10,22,40,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(232,160,32,0.15);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.15rem;
+    letter-spacing: .02em;
+    color: var(--white);
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: rgba(248,245,239,0.7);
+    text-decoration: none; font-size: .9rem; font-weight: 500;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta {
+    background: var(--accent);
+    color: var(--navy) !important;
+    font-weight: 700 !important;
+    padding: .55rem 1.4rem;
+    border-radius: 100px;
+    transition: background .2s, transform .15s !important;
+  }
+  .nav-cta:hover { background: var(--accent-light) !important; transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 6rem 5% 4rem;
+    position: relative;
+    overflow: hidden;
+    gap: 3rem;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background: radial-gradient(ellipse 70% 60% at 70% 50%, rgba(26,58,110,0.6) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 20% 80%, rgba(232,160,32,0.08) 0%, transparent 60%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; z-index: 0; opacity: .04;
+    background-image: linear-gradient(rgba(248,245,239,.5) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(248,245,239,.5) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-content { position: relative; z-index: 1; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: rgba(232,160,32,0.12);
+    border: 1px solid rgba(232,160,32,0.3);
+    color: var(--accent-light);
+    font-size: .8rem; font-weight: 600; letter-spacing: .08em;
+    text-transform: uppercase; padding: .4rem 1rem; border-radius: 100px;
+    margin-bottom: 1.8rem;
+    animation: fadeUp .6s ease both;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .5; transform: scale(1.5); }
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3rem, 5vw, 5rem);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -.02em;
+    animation: fadeUp .7s .1s ease both;
+  }
+  h1 em {
+    font-style: normal;
+    color: var(--accent);
+    display: block;
+  }
+
+  .hero-sub {
+    margin-top: 1.5rem;
+    font-size: 1.1rem; font-weight: 300; color: rgba(248,245,239,0.65);
+    line-height: 1.7; max-width: 480px;
+    animation: fadeUp .7s .2s ease both;
+  }
+
+  .hero-actions {
+    display: flex; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap;
+    animation: fadeUp .7s .3s ease both;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: .7rem;
+    background: var(--accent); color: var(--navy);
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem;
+    padding: .9rem 2rem; border-radius: 100px; text-decoration: none;
+    transition: background .2s, transform .15s, box-shadow .2s;
+    box-shadow: 0 8px 30px rgba(232,160,32,0.35);
+  }
+  .btn-primary:hover {
+    background: var(--accent-light); transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(232,160,32,0.5);
+  }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: .7rem;
+    background: transparent; color: var(--white);
+    font-family: 'Syne', sans-serif; font-weight: 600; font-size: 1rem;
+    padding: .9rem 2rem; border-radius: 100px; text-decoration: none;
+    border: 1px solid rgba(248,245,239,0.25);
+    transition: border-color .2s, color .2s;
+  }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3.5rem;
+    animation: fadeUp .7s .4s ease both;
+  }
+  .stat-item { border-left: 2px solid var(--accent); padding-left: 1rem; }
+  .stat-number {
+    font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800;
+    color: var(--white);
+  }
+  .stat-label { font-size: .8rem; color: var(--gray); margin-top: .1rem; }
+
+  /* Hero visual */
+  .hero-visual {
+    position: relative; z-index: 1;
+    display: flex; flex-direction: column; gap: 1rem;
+    animation: fadeLeft .8s .2s ease both;
+  }
+  .hero-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 20px; padding: 1.8rem;
+    transition: transform .3s;
+  }
+  .hero-card:hover { transform: translateX(-6px); }
+  .hero-card-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    background: rgba(232,160,32,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; margin-bottom: 1rem;
+  }
+  .hero-card h3 { font-family: 'Syne', sans-serif; font-size: 1.1rem; margin-bottom: .4rem; }
+  .hero-card p { font-size: .88rem; color: var(--gray); line-height: 1.5; }
+  .urgence-badge {
+    display: inline-flex; align-items: center; gap: .4rem;
+    background: rgba(220,60,60,0.15); border: 1px solid rgba(220,60,60,0.3);
+    color: #f87878; font-size: .78rem; font-weight: 600;
+    padding: .3rem .8rem; border-radius: 100px; margin-top: .8rem;
+  }
+
+  /* ── SERVICES ── */
+  .section-tag {
+    font-family: 'Syne', sans-serif; font-size: .78rem; font-weight: 700;
+    letter-spacing: .12em; text-transform: uppercase; color: var(--accent);
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif; font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 800; line-height: 1.1; letter-spacing: -.02em;
+  }
+
+  #services {
+    padding: 7rem 5%;
+    background: var(--light-bg);
+    color: var(--navy);
+  }
+  #services .section-tag { color: var(--blue); }
+  #services .section-title { color: var(--navy); }
+
+  .services-header { max-width: 100%; margin-bottom: 4rem; }
+  .services-header p { color: rgba(10,22,40,0.6); font-size: 1rem; margin-top: 1rem; line-height: 1.7; }
+
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+  }
+  .service-card {
+    background: white; border-radius: 20px; padding: 2.2rem;
+    border: 1px solid rgba(10,22,40,0.08);
+    transition: transform .25s, box-shadow .25s;
+    position: relative; overflow: hidden;
+  }
+  .service-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: var(--accent);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform .3s ease;
+  }
+  .service-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(10,22,40,0.12); }
+  .service-card:hover::after { transform: scaleX(1); }
+  .service-icon {
+    font-size: 2.2rem; margin-bottom: 1.2rem;
+    width: 60px; height: 60px; background: rgba(26,58,110,0.08);
+    border-radius: 14px; display: flex; align-items: center; justify-content: center;
+  }
+  .service-card h3 {
+    font-family: 'Syne', sans-serif; font-size: 1.1rem;
+    font-weight: 700; color: var(--navy); margin-bottom: .6rem;
+  }
+  .service-card p { color: rgba(10,22,40,0.55); font-size: .9rem; line-height: 1.6; }
+
+  /* ── WHY ── */
+  #pourquoi {
+    padding: 7rem 5%;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+    align-items: center;
+  }
+  .why-content .section-title { margin-bottom: 2.5rem; }
+  .why-list { display: flex; flex-direction: column; gap: 1.4rem; }
+  .why-item { display: flex; gap: 1.2rem; align-items: flex-start; }
+  .why-check {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: rgba(232,160,32,0.15); border: 1px solid rgba(232,160,32,0.3);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; color: var(--accent); font-size: 1rem;
+  }
+  .why-item h4 { font-family: 'Syne', sans-serif; font-weight: 700; margin-bottom: .3rem; }
+  .why-item p { color: var(--gray); font-size: .9rem; line-height: 1.6; }
+
+  .why-visual {
+    background: var(--card-bg);
+    border-radius: 28px; padding: 3rem;
+    border: 1px solid rgba(255,255,255,0.07);
+  }
+  .rating-big {
+    display: flex; align-items: baseline; gap: .5rem;
+    margin-bottom: .5rem;
+  }
+  .rating-number {
+    font-family: 'Syne', sans-serif; font-size: 4.5rem; font-weight: 800;
+    color: var(--accent); line-height: 1;
+  }
+  .rating-max { color: var(--gray); font-size: 1.5rem; }
+  .stars { color: var(--accent); font-size: 1.5rem; letter-spacing: .1em; margin-bottom: .5rem; }
+  .rating-count { color: var(--gray); font-size: .9rem; }
+  .divider { height: 1px; background: rgba(255,255,255,0.07); margin: 2rem 0; }
+  .review-item { margin-bottom: 1.5rem; }
+  .review-header { display: flex; align-items: center; gap: .8rem; margin-bottom: .5rem; }
+  .review-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue), var(--accent));
+    display: flex; align-items: center; justify-content: center;
+    font-size: .9rem; font-weight: 700;
+  }
+  .review-name { font-weight: 600; font-size: .9rem; }
+  .review-stars { color: var(--accent); font-size: .75rem; margin-left: auto; }
+  .review-text { color: var(--gray); font-size: .85rem; line-height: 1.5; font-style: italic; }
+
+  /* ── CONTACT ── */
+  #contact {
+    padding: 7rem 5%;
+    background: var(--light-bg); color: var(--navy);
+    text-align: center;
+  }
+  #contact .section-tag { color: var(--blue); }
+  #contact .section-title { color: var(--navy); margin-bottom: .8rem; }
+  #contact .sub { color: rgba(10,22,40,0.6); max-width: 500px; margin: 0 auto 3.5rem; line-height: 1.7; }
+
+  .contact-cards {
+    display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap;
+    max-width: 900px; margin: 0 auto 3rem;
+  }
+  .contact-card { width: 260px; }
+  .contact-card {
+    background: white; border-radius: 20px; padding: 2rem;
+    border: 1px solid rgba(10,22,40,0.08);
+    text-decoration: none; color: inherit;
+    transition: transform .25s, box-shadow .25s;
+    display: flex; flex-direction: column; align-items: center; gap: .6rem;
+  }
+  .contact-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(10,22,40,0.1); }
+  .contact-card-icon { font-size: 2rem; margin-bottom: .4rem; }
+  .contact-card-label { font-size: .78rem; text-transform: uppercase; letter-spacing: .1em; color: var(--gray); }
+  .contact-card-value { font-family: 'Syne', sans-serif; font-weight: 700; color: var(--navy); font-size: 1rem; }
+
+  .urgence-strip {
+    background: linear-gradient(135deg, #c0392b, #e74c3c);
+    border-radius: 20px; padding: 2.5rem; max-width: 700px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .urgence-strip h3 { font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 800; color: white; }
+  .urgence-strip p { color: rgba(255,255,255,0.8); font-size: .9rem; margin-top: .3rem; }
+  .btn-urgence {
+    background: white; color: #c0392b;
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    padding: .9rem 2rem; border-radius: 100px;
+    text-decoration: none; white-space: nowrap;
+    transition: transform .15s;
+  }
+  .btn-urgence:hover { transform: scale(1.04); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #060f1c; padding: 3rem 5%;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .footer-logo { font-family: 'Syne', sans-serif; font-weight: 800; }
+  .footer-logo span { color: var(--accent); }
+  .footer-meta { color: var(--gray); font-size: .85rem; }
+  .footer-badge {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: rgba(232,160,32,0.1); border: 1px solid rgba(232,160,32,0.2);
+    color: var(--accent-light); font-size: .78rem; padding: .35rem .9rem; border-radius: 100px;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeLeft {
+    from { opacity: 0; transform: translateX(30px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    #pourquoi { grid-template-columns: 1fr; }
+    .contact-cards { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 600px) {
+    .services-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Didier<span>.</span>Plombier</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pourquoi">À propos</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="tel:0611609218" class="nav-cta">📞 Appeler</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">⚡ Disponible 7j/7 · Bordeaux</div>
+    <h1>Votre plombier<em>de confiance</em>à Bordeaux</h1>
+    <p class="hero-sub">
+      Didier Desbordes — artisan plombier-électricien depuis 2009. Dépannage d'urgence, installations, rénovations. Réactif, honnête, pédagogique.
+    </p>
+    <div class="hero-actions">
+      <a href="tel:0611609218" class="btn-primary">📞 06 11 60 92 18</a>
+      <a href="#services" class="btn-secondary">Voir les services →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-number">4,8★</div>
+        <div class="stat-label">Note moyenne</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">245+</div>
+        <div class="stat-label">Avis clients</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">15+</div>
+        <div class="stat-label">Ans d'expérience</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-card">
+      <div class="hero-card-icon">🔧</div>
+      <h3>Dépannage rapide</h3>
+      <p>Intervention en urgence le jour même, même le week-end et les jours fériés.</p>
+      <span class="urgence-badge">🔴 Urgence disponible</span>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-icon">💡</div>
+      <h3>Diagnostic par téléphone</h3>
+      <p>Didier prend le temps de diagnostiquer avant d'intervenir — pour vous éviter des frais inutiles.</p>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-icon">🏅</div>
+      <h3>Gironde Artisans Confiance</h3>
+      <p>Fondateur du réseau de qualité regroupant des artisans engagés et certifiés.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header">
+    <div class="section-tag">Ce que je fais</div>
+    <h2 class="section-title">Des services complets en plomberie & électricité</h2>
+    <p>Du dépannage d'urgence aux rénovations complètes de salle de bain — une seule adresse, une seule confiance.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">💧</div>
+      <h3>Fuites & dépannage</h3>
+      <p>Détection et réparation de fuites, robinetterie, joints, tuyauterie — intervention rapide garantie.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🚿</div>
+      <h3>Salle de bain clé en main</h3>
+      <p>Conception, pose et finition de salles de bain complètes, du carrelage aux équipements sanitaires.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔥</div>
+      <h3>Chauffe-eau & chaudière</h3>
+      <p>Remplacement, installation et entretien de chauffe-eau, chaudières et systèmes de chauffage.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🚽</div>
+      <h3>Débouchage</h3>
+      <p>Débouchage d'évier, lavabo, WC et canalisations. Intervention le jour même en cas d'urgence.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">⚡</div>
+      <h3>Électricité générale</h3>
+      <p>Câblage, prises, interrupteurs, tableau électrique, installation d'appareils ménagers.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🏗️</div>
+      <h3>Rénovation complète</h3>
+      <p>Maçonnerie, peinture, carrelage, serrurerie… Coordinateur d'artisans via le réseau Gironde Artisans Confiance.</p>
+    </div>
+  </div>
+</section>
+
+<!-- POURQUOI -->
+<section id="pourquoi">
+  <div class="why-content">
+    <div class="section-tag">Pourquoi Didier</div>
+    <h2 class="section-title">Un artisan à l'ancienne,<br>des valeurs modernes</h2>
+    <div class="why-list">
+      <div class="why-item">
+        <div class="why-check">✓</div>
+        <div>
+          <h4>Honnêteté & transparence</h4>
+          <p>Didier tente systématiquement un diagnostic par téléphone ou photos avant d'intervenir — pour vous éviter des déplacements inutiles.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-check">✓</div>
+        <div>
+          <h4>Disponible 7j/7</h4>
+          <p>Des urgences arrivent n'importe quand. Didier intervient tous les jours de la semaine, week-end compris, de 7h30 à 20h45.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-check">✓</div>
+        <div>
+          <h4>Pédagogue & à l'écoute</h4>
+          <p>Il répond à toutes vos questions, explique ce qu'il fait et vous rassure. Pas de jargon inutile.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-check">✓</div>
+        <div>
+          <h4>Artisan certifié & expérimenté</h4>
+          <p>Depuis 2009, avec 3 apprentissages et des formations avancées. Fondateur de la charte Gironde Artisans Confiance.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="why-visual">
+    <div class="rating-big">
+      <span class="rating-number">4,8</span>
+      <span class="rating-max">/5</span>
+    </div>
+    <div class="stars">★★★★★</div>
+    <div class="rating-count">Plus de 245 avis vérifiés</div>
+
+    <div class="divider"></div>
+
+    <div class="review-item">
+      <div class="review-header">
+        <div class="review-avatar">M</div>
+        <div>
+          <div class="review-name">Marc T.</div>
+          <div class="review-stars">★★★★★</div>
+        </div>
+      </div>
+      <p class="review-text">"Intervention un dimanche midi pour un cumulus qui fuyait. A d'abord essayé de m'aider par téléphone. Extrêmement professionnel, je recommande sans hésiter !"</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="review-item">
+      <div class="review-header">
+        <div class="review-avatar">S</div>
+        <div>
+          <div class="review-name">Sophie L.</div>
+          <div class="review-stars">★★★★★</div>
+        </div>
+      </div>
+      <p class="review-text">"Très patient, honnête, bref : professionnel. A pris le temps de m'orienter un samedi pour un problème de toilettes. Je garde précieusement ses coordonnées !"</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-tag">Me contacter</div>
+  <h2 class="section-title">Besoin d'un plombier ?</h2>
+  <p class="sub">Disponible 7 jours sur 7 pour vos urgences et vos projets. N'hésitez pas à appeler ou à envoyer un message.</p>
+
+  <div class="contact-cards">
+    <a href="tel:0611609218" class="contact-card">
+      <div class="contact-card-icon">📞</div>
+      <div class="contact-card-label">Téléphone principal</div>
+      <div class="contact-card-value">06 11 60 92 18</div>
+    </a>
+    <div class="contact-card">
+      <div class="contact-card-icon">📍</div>
+      <div class="contact-card-label">Adresse</div>
+      <div class="contact-card-value">179 Rue Georges Bonnac, Bordeaux</div>
+    </div>
+  </div>
+
+  <div class="urgence-strip">
+    <div>
+      <h3>🚨 Urgence plomberie ?</h3>
+      <p>Didier intervient le jour même — même le dimanche.</p>
+    </div>
+    <a href="tel:0611609218" class="btn-urgence" id="btn-urgence">Appeler maintenant</a>
+  <script>
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if (!isMobile) {
+      // Bouton urgence : remonte en haut de page
+      const btn = document.getElementById('btn-urgence');
+      btn.removeAttribute('href');
+      btn.style.cursor = 'pointer';
+      btn.addEventListener('click', function() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      // Tous les autres liens tel: -> bloqués sur PC
+      document.querySelectorAll('a[href^="tel:"]').forEach(function(el) {
+        el.addEventListener('click', function(e) { e.preventDefault(); });
+      });
+    }
+  </script>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Didier<span>.</span>Plombier</div>
+  <div class="footer-meta">© 2025 Didier Desbordes · Bordeaux (33000) · Plombier-Électricien</div>
+  <div class="footer-badge">🏅 Gironde Artisans Confiance</div>
+</footer>
+
+</body>
+</html>
